@@ -19,7 +19,7 @@
     "qid": "gold2",
     "difficulty": "easy",
     "question": "What genre of music is the composer of Swan Lake most known for?",
-    "gold_answer": "classical",
+    "gold_answer": "Classical",
     "context": [
       {
         "title": "Swan Lake",
@@ -83,7 +83,7 @@
     "qid": "gold6",
     "difficulty": "hard",
     "question": "What is the official language of the country that borders France to the northeast and has Brussels as its capital?",
-    "gold_answer": "Dutch, French, and German",
+    "gold_answer": "French",
     "context": [
       {
         "title": "France",
@@ -99,7 +99,7 @@
     "qid": "gold7",
     "difficulty": "hard",
     "question": "What award did the director of the 1994 film that is set in Shawshank State Penitentiary receive from the Academy?",
-    "gold_answer": "no Academy Award win",
+    "gold_answer": "Academy Awards",
     "context": [
       {
         "title": "The Shawshank Redemption",
@@ -147,7 +147,7 @@
     "qid": "gold10",
     "difficulty": "hard",
     "question": "Which element did the scientist who developed the theory of general relativity help theorize could be released from atoms for enormous energy?",
-    "gold_answer": "uranium",
+    "gold_answer": "Uranium",
     "context": [
       {
         "title": "Albert Einstein",
@@ -179,7 +179,7 @@
     "qid": "gold12",
     "difficulty": "medium",
     "question": "What type of government does the country where the Taj Mahal is located have?",
-    "gold_answer": "federal parliamentary democratic republic",
+    "gold_answer": "Federal parliamentary",
     "context": [
       {
         "title": "Taj Mahal",
@@ -195,7 +195,7 @@
     "qid": "gold13",
     "difficulty": "hard",
     "question": "What is the population of the city where the headquarters of the company that created the iPhone is located?",
-    "gold_answer": "approximately 66000",
+    "gold_answer": "66,000",
     "context": [
       {
         "title": "iPhone",
@@ -311,7 +311,7 @@
     "qid": "gold20",
     "difficulty": "hard",
     "question": "In what year was the treaty signed that ended the war in which the atomic bomb was first used in combat?",
-    "gold_answer": "1951",
+    "gold_answer": "1945",
     "context": [
       {
         "title": "Atomic bombings of Hiroshima and Nagasaki",
