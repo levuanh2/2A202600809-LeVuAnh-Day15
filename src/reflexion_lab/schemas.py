@@ -14,12 +14,18 @@ class QAExample(BaseModel):
     context: list[ContextChunk]
 
 class JudgeResult(BaseModel):
-    # TODO: Học viên định nghĩa các trường cần thiết cho kết quả đánh giá (score, reason, ...)
-    pass
+    score: int = Field(..., ge=0, le=1)
+    reason: str = ""
+    missing_evidence: Optional[list[str]] = Field(default=None)
+    spurious_claims: Optional[list[str]] = Field(default=None)
+    token_estimate: int = 0
+    latency_ms: int = 0
 
 class ReflectionEntry(BaseModel):
-    # TODO: Học viên định nghĩa các trường cần thiết cho một mục reflection (attempt_id, lesson, strategy, ...)
-    pass
+    attempt_id: int
+    failure_reason: str = ""
+    lesson: str = ""
+    next_strategy: str = ""
 
 class AttemptTrace(BaseModel):
     attempt_id: int

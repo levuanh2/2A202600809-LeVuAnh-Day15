@@ -13,7 +13,25 @@ def normalize_answer(text: str) -> str:
 
 def load_dataset(path: str | Path) -> list[QAExample]:
     raw = json.loads(Path(path).read_text(encoding="utf-8"))
-    return [QAExample.model_validate(item) for item in raw]
+    items = raw if isinstance(raw, list) else raw.get("data", [])
+    out: list[QAExample] = []
+    for item in items:
+        qid = item.get("qid") or item.get("_id", "")
+        question = item.get("question", "")
+        answer = item.get("gold_answer") or item.get("answer", "")
+        level = item.get("difficulty") or item.get("level", "medium")
+        ctx_raw = item.get("context", [])
+        context: list[dict] = []
+        if ctx_raw and isinstance(ctx_raw[0], list):
+            for title, sentences in ctx_raw:
+                text = " ".join(sentences)
+                context.append({"title": title, "text": text})
+        else:
+            for chunk in ctx_raw:
+                if isinstance(chunk, dict):
+                    context.append({"title": chunk.get("title", ""), "text": chunk.get("text", "")})
+        out.append(QAExample(qid=str(qid), difficulty=str(level), question=str(question), gold_answer=str(answer), context=context))
+    return out
 
 def save_jsonl(path: str | Path, records: Iterable[RunRecord]) -> None:
     path = Path(path)
